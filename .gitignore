@@ -1,0 +1,16 @@
+/node_modules/
+/.next/
+/out/
+tsconfig.tsbuildinfo
+.env
+.env.local
+storage/registrations.json
+storage/admins.json
+storage/settings.json
+storage/audit-log.json
+storage/.server.pid
+storage/*.tmp
+storage/*.bak
+/backups/
+/exports/
+*.log
