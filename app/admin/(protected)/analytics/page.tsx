@@ -139,25 +139,25 @@ export default function AdminAnalyticsPage() {
                   <CartesianGrid
                     strokeDasharray="3 3"
                     vertical={false}
-                    stroke="#E7E8E3"
+                    stroke="#E8E2D7"
                   />
                   <XAxis
                     dataKey="hour"
-                    tick={{ fill: "#64748B", fontSize: 12 }}
-                    axisLine={{ stroke: "#E7E8E3" }}
+                    tick={{ fill: "#5C6068", fontSize: 12 }}
+                    axisLine={{ stroke: "#E8E2D7" }}
                     tickLine={false}
                   />
                   <YAxis
                     allowDecimals={false}
-                    tick={{ fill: "#64748B", fontSize: 12 }}
+                    tick={{ fill: "#5C6068", fontSize: 12 }}
                     axisLine={false}
                     tickLine={false}
                   />
                   <Tooltip
                     contentStyle={{
                       backgroundColor: "#FFFFFF",
-                      borderColor: "#E7E8E3",
-                      borderRadius: "8px",
+                      borderColor: "#E8E2D7",
+                      borderRadius: "10px",
                       fontSize: "12px",
                     }}
                   />
@@ -165,9 +165,9 @@ export default function AdminAnalyticsPage() {
                     type="monotone"
                     dataKey="people"
                     name="Personnes"
-                    stroke="#123B35"
-                    strokeWidth={2}
-                    fill="#EEF3F1"
+                    stroke="#E68415"
+                    strokeWidth={2.5}
+                    fill="#FFF4E3"
                   />
                 </AreaChart>
               </ResponsiveContainer>

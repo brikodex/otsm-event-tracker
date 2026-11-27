@@ -50,10 +50,10 @@ export function CountryPicker({
               type="button"
               onClick={() => onChange(code)}
               className={cn(
-                "px-3 py-1.5 rounded-md text-xs font-medium border transition-colors cursor-pointer",
+                "px-3 py-1.5 rounded-full text-xs font-semibold border transition-all duration-150 cursor-pointer",
                 selected
-                  ? "bg-forest text-white border-forest"
-                  : "bg-surface text-ink border-border hover:bg-ivory",
+                  ? "bg-obsidian text-white border-obsidian shadow-[0_1px_2px_rgba(17,18,20,0.12)]"
+                  : "bg-surface text-ink border-border hover:border-brand/50 hover:bg-brand-tint/40",
               )}
             >
               {getCountryName(code)}
@@ -66,8 +66,10 @@ export function CountryPicker({
         type="button"
         onClick={() => setOpen(true)}
         className={cn(
-          "w-full min-h-12 px-3.5 rounded-lg bg-surface border flex items-center justify-between gap-2 text-left text-[15px] cursor-pointer transition-colors",
-          hasError ? "border-danger" : "border-border hover:border-forest/60",
+          "w-full min-h-12 px-3.5 rounded-xl bg-surface border flex items-center justify-between gap-2 text-left text-[15px] cursor-pointer transition-all duration-150",
+          hasError
+            ? "border-danger"
+            : "border-border hover:border-brand/70",
         )}
       >
         <span className={value ? "text-ink font-medium" : "text-slate"}>
@@ -123,12 +125,12 @@ export function CountryPicker({
                       className={cn(
                         "w-full px-4 py-3.5 text-left flex items-center justify-between text-[15px] cursor-pointer transition-colors",
                         isSelected
-                          ? "bg-forest-tint text-forest font-semibold"
+                          ? "bg-brand-tint text-brand-ink font-semibold"
                           : "hover:bg-ivory text-ink",
                       )}
                     >
                       <span>{country.name}</span>
-                      {isSelected && <Check className="w-4 h-4 text-forest" />}
+                      {isSelected && <Check className="w-4 h-4 text-brand" />}
                     </button>
                   );
                 })

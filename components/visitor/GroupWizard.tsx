@@ -236,20 +236,20 @@ export function GroupWizard() {
   return (
     <div className="space-y-4">
       {/* Progress indicator */}
-      <div className="bg-surface border border-border rounded-[10px] p-3">
-        <div className="flex items-center justify-between text-xs text-slate mb-2">
-          <span className="font-semibold text-forest">
+      <div className="bg-surface border border-border rounded-2xl p-3.5 shadow-[0_1px_2px_rgba(17,18,20,0.03)]">
+        <div className="flex items-center justify-between text-xs text-slate mb-2.5">
+          <span className="font-bold text-brand-ink">
             Étape {step} sur 4 — {STEP_LABELS[step - 1]}
           </span>
-          <span className="tabular-nums">{Math.round((step / 4) * 100)} %</span>
+          <span className="tabular-nums font-medium">{Math.round((step / 4) * 100)} %</span>
         </div>
         <div className="grid grid-cols-4 gap-1.5">
           {[1, 2, 3, 4].map((s) => (
             <div
               key={s}
               className={cn(
-                "h-1.5 rounded-full transition-colors",
-                s <= step ? "bg-forest" : "bg-border",
+                "h-1.5 rounded-full transition-all duration-300",
+                s <= step ? "bg-brand" : "bg-border",
               )}
             />
           ))}
@@ -408,8 +408,8 @@ export function GroupWizard() {
                     className={cn(
                       "min-h-12 rounded-lg border text-base font-bold tabular-nums transition-colors cursor-pointer",
                       active
-                        ? "bg-forest text-white border-forest"
-                        : "bg-surface text-ink border-border hover:border-forest/60",
+                        ? "bg-brand text-obsidian border-brand font-bold shadow-[0_2px_6px_rgba(230,132,21,0.2)]"
+                        : "bg-surface text-ink border-border hover:border-brand/60",
                     )}
                   >
                     {num}
@@ -422,17 +422,17 @@ export function GroupWizard() {
               type="button"
               onClick={handleSelectMoreThanTen}
               className={cn(
-                "w-full min-h-12 rounded-lg border px-4 text-sm font-semibold transition-colors cursor-pointer",
+                "w-full min-h-12 rounded-xl border px-4 text-sm font-semibold transition-all duration-150 cursor-pointer",
                 moreThanTen
-                  ? "bg-forest text-white border-forest"
-                  : "bg-surface text-ink border-border hover:border-forest/60",
+                  ? "bg-brand text-obsidian border-brand shadow-[0_2px_6px_rgba(230,132,21,0.2)]"
+                  : "bg-surface text-ink border-border hover:border-brand/60",
               )}
             >
               Plus de 10 accompagnateurs
             </button>
 
             {moreThanTen && (
-              <div className="p-3.5 rounded-lg bg-ivory border border-border">
+              <div className="p-3.5 rounded-xl bg-ivory border border-border">
                 <Label htmlFor="custom-companions-count" required>
                   Nombre exact d&apos;accompagnateurs
                 </Label>
@@ -448,12 +448,12 @@ export function GroupWizard() {
               </div>
             )}
 
-            <div className="p-3.5 rounded-lg bg-forest-tint border border-forest/20 flex items-center justify-between">
-              <div className="flex items-center gap-2 text-sm text-forest-dark font-medium">
-                <Users className="w-4 h-4 text-forest" />
+            <div className="p-3.5 rounded-xl bg-brand-tint border border-brand/25 flex items-center justify-between">
+              <div className="flex items-center gap-2 text-sm text-ink font-medium">
+                <Users className="w-4 h-4 text-brand" />
                 <span>Total du groupe déclaré</span>
               </div>
-              <span className="text-base font-bold text-forest tabular-nums">
+              <span className="text-base font-bold text-brand-ink tabular-nums">
                 {totalPeople} personnes
               </span>
             </div>
@@ -508,26 +508,26 @@ export function GroupWizard() {
                   type="button"
                   onClick={() => handleSelectSameProfile(true)}
                   className={cn(
-                    "min-h-11 rounded-lg border text-sm font-semibold transition-colors cursor-pointer flex items-center justify-center gap-2",
+                    "min-h-11 rounded-xl border text-sm font-semibold transition-all duration-150 cursor-pointer flex items-center justify-center gap-2",
                     sameProfile === true
-                      ? "bg-forest-tint border-[1.5px] border-forest text-forest-dark"
-                      : "bg-surface border-border text-ink hover:border-forest/50",
+                      ? "bg-brand-tint border-[1.5px] border-brand text-ink"
+                      : "bg-surface border-border text-ink hover:border-brand/50",
                   )}
                 >
-                  {sameProfile === true && <Check className="w-4 h-4 text-forest" />}
+                  {sameProfile === true && <Check className="w-4 h-4 text-brand" />}
                   <span>Oui</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSelectSameProfile(false)}
                   className={cn(
-                    "min-h-11 rounded-lg border text-sm font-semibold transition-colors cursor-pointer flex items-center justify-center gap-2",
+                    "min-h-11 rounded-xl border text-sm font-semibold transition-all duration-150 cursor-pointer flex items-center justify-center gap-2",
                     sameProfile === false
-                      ? "bg-forest-tint border-[1.5px] border-forest text-forest-dark"
-                      : "bg-surface border-border text-ink hover:border-forest/50",
+                      ? "bg-brand-tint border-[1.5px] border-brand text-ink"
+                      : "bg-surface border-border text-ink hover:border-brand/50",
                   )}
                 >
-                  {sameProfile === false && <Check className="w-4 h-4 text-forest" />}
+                  {sameProfile === false && <Check className="w-4 h-4 text-brand" />}
                   <span>Non</span>
                 </button>
               </div>
@@ -685,9 +685,9 @@ export function GroupWizard() {
                   {companionsCount}
                 </dd>
               </div>
-              <div className="px-3.5 py-3 flex items-center justify-between gap-4 bg-forest-tint">
-                <dt className="font-semibold text-forest-dark">Total déclaré</dt>
-                <dd className="text-base font-bold text-forest tabular-nums">
+              <div className="px-3.5 py-3 flex items-center justify-between gap-4 bg-brand-tint">
+                <dt className="font-semibold text-ink">Total déclaré</dt>
+                <dd className="text-base font-bold text-brand-ink tabular-nums">
                   {totalPeople} personnes
                 </dd>
               </div>
@@ -698,7 +698,7 @@ export function GroupWizard() {
                 type="checkbox"
                 checked={marketingConsent}
                 onChange={(e) => setMarketingConsent(e.target.checked)}
-                className="mt-1 w-4 h-4 accent-forest rounded border-border"
+                className="mt-1 w-4 h-4 accent-brand rounded border-border"
               />
               <span className="text-xs text-slate leading-relaxed">
                 J&apos;accepte de recevoir occasionnellement des informations

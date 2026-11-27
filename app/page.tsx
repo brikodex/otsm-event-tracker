@@ -3,6 +3,7 @@ import {
   ArrowRight,
   Calendar,
   MapPin,
+  Sparkles,
   User,
   Users,
 } from "lucide-react";
@@ -45,21 +46,19 @@ export default async function HomePage() {
   if (storageMissingOnVercel) {
     const hasRedisUrlOnly = hasNonRestRedisUrlOnly();
     const detectedEnvNames = Object.keys(process.env)
-      .filter((k) =>
-        /(UPSTASH|KV_|REDIS|OTSM_DATA_DIR)/i.test(k),
-      )
+      .filter((k) => /(UPSTASH|KV_|REDIS|OTSM_DATA_DIR)/i.test(k))
       .sort();
     const vercelEnv = process.env.VERCEL_ENV || "inconnu";
 
     return (
       <VisitorShell>
-        <section className="bg-surface border border-border rounded-[10px] p-5 sm:p-6 space-y-4">
+        <section className="bg-surface border border-border rounded-2xl p-5 sm:p-6 space-y-4 shadow-[0_2px_8px_rgba(17,18,20,0.04)]">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-lg bg-[#FBF4E7] border border-warning/40 text-[#9A6B1F] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-brand-tint border border-brand/30 text-brand-ink flex items-center justify-center shrink-0">
               <AlertTriangle className="w-5 h-5" />
             </div>
             <div className="space-y-1">
-              <p className="text-xs font-semibold uppercase tracking-wider text-gold-ink">
+              <p className="text-xs font-semibold uppercase tracking-wider text-brand-ink">
                 Configuration Vercel requise ({vercelEnv})
               </p>
               <h1 className="text-lg font-bold text-ink">
@@ -74,7 +73,7 @@ export default async function HomePage() {
           </p>
 
           {hasRedisUrlOnly ? (
-            <div className="p-3 rounded-lg border border-warning/40 bg-[#FBF4E7] text-xs text-[#9A6B1F]">
+            <div className="p-3 rounded-xl border border-brand/35 bg-brand-tint text-xs text-brand-ink">
               Variable <code className="font-mono">REDIS_URL</code> détectée,
               mais l&apos;application utilise l&apos;API REST{" "}
               <strong>Upstash for Redis</strong> (variables{" "}
@@ -108,7 +107,7 @@ export default async function HomePage() {
             </ol>
           )}
 
-          <div className="p-3 rounded-lg bg-ivory border border-border text-xs text-slate">
+          <div className="p-3 rounded-xl bg-ivory border border-border text-xs text-slate">
             <span className="font-medium text-ink">
               Variables détectées dans cet environnement ({vercelEnv}) :
             </span>{" "}
@@ -125,46 +124,71 @@ export default async function HomePage() {
 
   return (
     <VisitorShell showWifiNotice>
-      <section className="bg-surface border border-border rounded-[10px] p-5 sm:p-6 space-y-5">
-        <div className="space-y-2.5">
-          <div className="flex flex-wrap items-center gap-3 text-xs text-slate">
-            <span className="inline-flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 text-forest" />
-              <span>27, 28 et 29 novembre 2026</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-forest" />
-              <span>{event.location}</span>
-            </span>
+      <section className="bg-surface border border-border rounded-2xl overflow-hidden shadow-[0_2px_12px_rgba(17,18,20,0.04)]">
+        {/* Official OTSM Brand Showcase Header */}
+        <div className="px-5 pt-6 pb-5 sm:px-7 sm:pt-7 bg-gradient-to-b from-brand-tint/65 via-brand-tint/20 to-surface border-b border-border/80">
+          <div className="flex flex-col items-center text-center space-y-3.5">
+            <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-white border border-border p-2 shadow-[0_4px_16px_rgba(230,132,21,0.12)] flex items-center justify-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/logo/otsm-logo.png"
+                alt="Office du Tourisme de Sainte-Marie — Madagascar"
+                width={104}
+                height={104}
+                className="w-full h-full object-contain"
+              />
+            </div>
+
+            <div className="inline-flex flex-wrap items-center justify-center gap-2 text-xs">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-brand/30 text-brand-ink font-semibold">
+                <Calendar className="w-3.5 h-3.5 text-brand" />
+                <span>27 – 29 nov. 2026</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-border text-slate font-medium">
+                <MapPin className="w-3.5 h-3.5 text-brand" />
+                <span>{event.location}</span>
+              </span>
+            </div>
+
+            <div className="space-y-1.5 max-w-md">
+              <h1 className="text-2xl sm:text-[26px] font-extrabold text-ink leading-tight">
+                {event.name}
+              </h1>
+              <p className="text-sm text-slate leading-relaxed">
+                Bienvenue sur le stand de l&apos;
+                <strong className="font-semibold text-ink">
+                  {event.organization}
+                </strong>
+                . Enregistrez votre passage en moins de 30 secondes.
+              </p>
+            </div>
           </div>
-
-          <h1 className="text-2xl font-bold text-ink leading-tight">
-            {event.name}
-          </h1>
-
-          <p className="text-sm text-slate leading-relaxed">
-            Bienvenue sur le stand de l&apos;{event.organization}. Enregistrez
-            votre visite en quelques secondes.
-          </p>
         </div>
 
-        <div className="pt-2 border-t border-border space-y-3">
-          <h2 className="text-base font-semibold text-ink">
-            Comment visitez-vous notre stand ?
-          </h2>
+        {/* Mode Selection */}
+        <div className="p-5 sm:p-6 space-y-3.5">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-[15px] font-bold text-ink">
+              Comment visitez-vous notre stand ?
+            </h2>
+            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-brand-ink">
+              <Sparkles className="w-3 h-3 text-brand" />
+              <span>Rapide</span>
+            </span>
+          </div>
 
           <div className="grid gap-3">
             <Link
               href="/register/individual"
-              className="group block rounded-[10px] border-[1.5px] border-border bg-surface hover:border-forest hover:bg-forest-tint/40 p-4 sm:p-5 transition-colors"
+              className="group block rounded-2xl border-[1.5px] border-border bg-surface hover:border-brand hover:bg-brand-tint/45 p-4 sm:p-5 transition-all duration-150 active:scale-[0.99] shadow-[0_1px_2px_rgba(17,18,20,0.03)]"
             >
               <div className="flex items-center justify-between gap-4">
-                <div className="flex items-start gap-3.5">
-                  <div className="w-11 h-11 rounded-lg bg-forest text-white flex items-center justify-center shrink-0">
-                    <User className="w-5 h-5" />
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-brand text-obsidian flex items-center justify-center shrink-0 shadow-[0_2px_8px_rgba(230,132,21,0.22)] group-hover:scale-105 transition-transform">
+                    <User className="w-5 h-5" strokeWidth={2.2} />
                   </div>
                   <div>
-                    <p className="text-base font-bold text-ink tracking-tight">
+                    <p className="text-[15px] font-bold text-ink tracking-tight">
                       VISITE INDIVIDUELLE
                     </p>
                     <p className="text-sm text-slate mt-0.5">
@@ -172,21 +196,23 @@ export default async function HomePage() {
                     </p>
                   </div>
                 </div>
-                <ArrowRight className="w-5 h-5 text-slate group-hover:text-forest shrink-0 transition-colors" />
+                <div className="w-8 h-8 rounded-full bg-ivory group-hover:bg-brand group-hover:text-white flex items-center justify-center text-slate transition-colors shrink-0">
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                </div>
               </div>
             </Link>
 
             <Link
               href="/register/group"
-              className="group block rounded-[10px] border-[1.5px] border-border bg-surface hover:border-forest hover:bg-forest-tint/40 p-4 sm:p-5 transition-colors"
+              className="group block rounded-2xl border-[1.5px] border-border bg-surface hover:border-obsidian hover:bg-ivory p-4 sm:p-5 transition-all duration-150 active:scale-[0.99] shadow-[0_1px_2px_rgba(17,18,20,0.03)]"
             >
               <div className="flex items-center justify-between gap-4">
-                <div className="flex items-start gap-3.5">
-                  <div className="w-11 h-11 rounded-lg bg-forest-dark text-white flex items-center justify-center shrink-0">
-                    <Users className="w-5 h-5" />
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-obsidian text-sun flex items-center justify-center shrink-0 shadow-[0_2px_8px_rgba(17,18,20,0.18)] group-hover:scale-105 transition-transform">
+                    <Users className="w-5 h-5" strokeWidth={2.2} />
                   </div>
                   <div>
-                    <p className="text-base font-bold text-ink tracking-tight">
+                    <p className="text-[15px] font-bold text-ink tracking-tight">
                       VISITE EN GROUPE
                     </p>
                     <p className="text-sm text-slate mt-0.5">
@@ -194,7 +220,9 @@ export default async function HomePage() {
                     </p>
                   </div>
                 </div>
-                <ArrowRight className="w-5 h-5 text-slate group-hover:text-forest shrink-0 transition-colors" />
+                <div className="w-8 h-8 rounded-full bg-ivory group-hover:bg-obsidian group-hover:text-white flex items-center justify-center text-slate transition-colors shrink-0">
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                </div>
               </div>
             </Link>
           </div>

@@ -155,7 +155,7 @@ export function DashboardClient() {
               <Activity className="w-3 h-3" />
               <span>
                 {health.status === "healthy"
-                  ? "Stockage JSON actif"
+                  ? "Stockage actif"
                   : "Vérifier stockage"}
               </span>
             </Badge>
@@ -192,7 +192,7 @@ export function DashboardClient() {
               <div
                 key={kpi.label}
                 className={`p-4 sm:p-5 ${
-                  kpi.highlight ? "bg-forest-tint/60" : "bg-surface"
+                  kpi.highlight ? "bg-brand-tint/70" : "bg-surface"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 text-slate mb-2">
@@ -201,13 +201,13 @@ export function DashboardClient() {
                   </span>
                   <Icon
                     className={`w-4 h-4 shrink-0 ${
-                      kpi.highlight ? "text-forest" : "text-slate"
+                      kpi.highlight ? "text-brand" : "text-slate"
                     }`}
                   />
                 </div>
                 <p
                   className={`text-2xl sm:text-[28px] font-bold tabular-nums leading-none ${
-                    kpi.highlight ? "text-forest" : "text-ink"
+                    kpi.highlight ? "text-brand-ink" : "text-ink"
                   }`}
                 >
                   {kpi.value}
@@ -241,41 +241,41 @@ export function DashboardClient() {
                 <CartesianGrid
                   strokeDasharray="3 3"
                   vertical={false}
-                  stroke="#E7E8E3"
+                  stroke="#E8E2D7"
                 />
                 <XAxis
                   dataKey="label"
-                  tick={{ fill: "#64748B", fontSize: 12 }}
-                  axisLine={{ stroke: "#E7E8E3" }}
+                  tick={{ fill: "#5C6068", fontSize: 12 }}
+                  axisLine={{ stroke: "#E8E2D7" }}
                   tickLine={false}
                 />
                 <YAxis
                   allowDecimals={false}
-                  tick={{ fill: "#64748B", fontSize: 12 }}
+                  tick={{ fill: "#5C6068", fontSize: 12 }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <Tooltip
-                  cursor={{ fill: "#F7F6F1" }}
+                  cursor={{ fill: "#FAF8F4" }}
                   contentStyle={{
                     backgroundColor: "#FFFFFF",
-                    borderColor: "#E7E8E3",
-                    borderRadius: "8px",
+                    borderColor: "#E8E2D7",
+                    borderRadius: "10px",
                     fontSize: "12px",
                   }}
                 />
                 <Bar
                   dataKey="totalPeople"
                   name="Total personnes"
-                  fill="#123B35"
-                  radius={[4, 4, 0, 0]}
+                  fill="#111214"
+                  radius={[6, 6, 0, 0]}
                   barSize={32}
                 />
                 <Bar
                   dataKey="registrations"
                   name="Inscriptions"
-                  fill="#C79A52"
-                  radius={[4, 4, 0, 0]}
+                  fill="#E68415"
+                  radius={[6, 6, 0, 0]}
                   barSize={32}
                 />
               </BarChart>
@@ -353,7 +353,7 @@ export function DashboardClient() {
             </h2>
             <Link
               href="/admin/analytics"
-              className="text-xs font-medium text-forest hover:underline"
+              className="text-xs font-semibold text-brand-ink hover:underline"
             >
               Détails
             </Link>
@@ -375,7 +375,7 @@ export function DashboardClient() {
                   </div>
                   <div className="h-2 rounded-full bg-ivory overflow-hidden">
                     <div
-                      className="h-full bg-forest rounded-full"
+                      className="h-full bg-obsidian rounded-full transition-all duration-300"
                       style={{ width: `${Math.min(100, item.percentage)}%` }}
                     />
                   </div>
@@ -392,7 +392,7 @@ export function DashboardClient() {
             </h2>
             <Link
               href="/admin/analytics"
-              className="text-xs font-medium text-forest hover:underline"
+              className="text-xs font-semibold text-brand-ink hover:underline"
             >
               Détails
             </Link>
@@ -414,7 +414,7 @@ export function DashboardClient() {
                   </div>
                   <div className="h-2 rounded-full bg-ivory overflow-hidden">
                     <div
-                      className="h-full bg-gold rounded-full"
+                      className="h-full bg-brand rounded-full transition-all duration-300"
                       style={{ width: `${Math.min(100, item.percentage)}%` }}
                     />
                   </div>
@@ -433,12 +433,12 @@ export function DashboardClient() {
               Activité récente
             </h2>
             <p className="text-xs text-slate">
-              Dernières inscriptions reçues par le serveur local
+              Dernières inscriptions enregistrées
             </p>
           </div>
           <Link
             href="/admin/registrations"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-forest hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-brand-ink hover:underline"
           >
             <span>Voir toutes les fiches</span>
             <ChevronRight className="w-3.5 h-3.5" />

@@ -69,7 +69,7 @@ export async function GET(request: Request) {
       width: 512,
       margin: 2,
       color: {
-        dark: "#0B2925",
+        dark: "#111214",
         light: "#FFFFFF",
       },
     };

@@ -32,18 +32,18 @@ export function ProfileSelector({
             onClick={() => onChange(profile.id)}
             aria-pressed={selected}
             className={cn(
-              "w-full text-left px-3.5 rounded-[10px] border transition-colors flex items-center justify-between gap-3 cursor-pointer",
+              "w-full text-left px-3.5 rounded-xl border transition-all duration-150 flex items-center justify-between gap-3 cursor-pointer active:scale-[0.995]",
               compact ? "min-h-11 py-2.5" : "min-h-13 py-3",
               selected
-                ? "border-[1.5px] border-forest bg-forest-tint"
-                : "border-border bg-surface hover:border-forest/45",
+                ? "border-[1.5px] border-brand bg-brand-tint shadow-[0_2px_8px_rgba(230,132,21,0.12)]"
+                : "border-border bg-surface hover:border-brand/50 hover:bg-ivory/50",
             )}
           >
             <div className="min-w-0">
               <p
                 className={cn(
                   "text-[14px] font-semibold leading-snug",
-                  selected ? "text-forest-dark" : "text-ink",
+                  selected ? "text-ink" : "text-ink",
                 )}
               >
                 {profile.label}
@@ -56,9 +56,9 @@ export function ProfileSelector({
             </div>
             <span
               className={cn(
-                "w-5 h-5 rounded-full flex items-center justify-center shrink-0 border",
+                "w-5 h-5 rounded-full flex items-center justify-center shrink-0 border transition-colors",
                 selected
-                  ? "bg-forest border-forest text-white"
+                  ? "bg-brand border-brand text-white"
                   : "border-border bg-ivory text-transparent",
               )}
             >

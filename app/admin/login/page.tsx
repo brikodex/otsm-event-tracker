@@ -42,21 +42,23 @@ export default function AdminLoginPage() {
 
   return (
     <div className="min-h-screen bg-ivory flex flex-col items-center justify-center p-4">
-      <div className="w-full max-w-sm space-y-5">
-        <div className="flex items-center gap-3">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/logo/otsm-logo.svg"
-            alt="Logo OTSM"
-            width={44}
-            height={44}
-            className="w-11 h-11 rounded-[10px]"
-          />
+      <div className="w-full max-w-sm space-y-5 animate-fade-up">
+        <div className="flex flex-col items-center text-center space-y-2.5">
+          <div className="w-20 h-20 rounded-2xl bg-white border border-border p-1.5 shadow-[0_4px_14px_rgba(230,132,21,0.12)] flex items-center justify-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo/otsm-logo.png"
+              alt="Logo OTSM"
+              width={72}
+              height={72}
+              className="w-full h-full object-contain"
+            />
+          </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-forest">
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-brand-ink">
               Administration OTSM
             </p>
-            <h1 className="text-lg font-bold text-ink">
+            <h1 className="text-xl font-extrabold text-ink">
               Foire Analanjirofo 2026
             </h1>
           </div>
@@ -64,8 +66,8 @@ export default function AdminLoginPage() {
 
         <Panel className="p-5 sm:p-6">
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="flex items-center gap-2 text-sm font-semibold text-ink pb-2 border-b border-border">
-              <Lock className="w-4 h-4 text-forest" />
+            <div className="flex items-center gap-2 text-sm font-semibold text-ink pb-2.5 border-b border-border">
+              <Lock className="w-4 h-4 text-brand" />
               <span>Connexion administrateur</span>
             </div>
 

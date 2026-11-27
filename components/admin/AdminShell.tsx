@@ -58,16 +58,18 @@ export function AdminShell({ admin, children }: AdminShellProps) {
   const navContent = (
     <div className="flex flex-col h-full">
       <div className="px-4 py-4 border-b border-white/10 flex items-center gap-3">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/logo/otsm-logo.svg"
-          alt="Logo OTSM"
-          width={36}
-          height={36}
-          className="w-9 h-9 rounded-lg shrink-0"
-        />
+        <div className="w-10 h-10 rounded-xl bg-white p-1 shrink-0 flex items-center justify-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo/otsm-logo.png"
+            alt="Logo OTSM"
+            width={34}
+            height={34}
+            className="w-full h-full object-contain"
+          />
+        </div>
         <div className="min-w-0">
-          <p className="text-xs font-semibold text-gold tracking-wide uppercase truncate">
+          <p className="text-[11px] font-bold text-sun tracking-wider uppercase truncate">
             OTSM Admin
           </p>
           <p className="text-xs text-white/75 truncate">
@@ -86,16 +88,16 @@ export function AdminShell({ admin, children }: AdminShellProps) {
               href={item.href}
               onClick={() => setMobileOpen(false)}
               className={cn(
-                "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
+                "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150",
                 active
-                  ? "bg-white/12 text-white"
-                  : "text-white/72 hover:text-white hover:bg-white/6",
+                  ? "bg-white/12 text-white shadow-[inset_3px_0_0_#E68415]"
+                  : "text-white/70 hover:text-white hover:bg-white/6",
               )}
             >
               <Icon
                 className={cn(
                   "w-4 h-4 shrink-0",
-                  active ? "text-gold" : "text-white/65",
+                  active ? "text-sun" : "text-white/60",
                 )}
               />
               <span>{item.label}</span>
@@ -143,23 +145,25 @@ export function AdminShell({ admin, children }: AdminShellProps) {
   return (
     <div className="min-h-screen bg-ivory flex flex-col lg:flex-row">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:block w-60 shrink-0 bg-forest-dark text-white sticky top-0 h-screen no-print">
+      <aside className="hidden lg:block w-60 shrink-0 bg-obsidian text-white sticky top-0 h-screen no-print">
         {navContent}
       </aside>
 
       {/* Mobile Top Bar */}
-      <header className="lg:hidden bg-forest-dark text-white px-4 py-3 flex items-center justify-between no-print sticky top-0 z-30">
+      <header className="lg:hidden bg-obsidian text-white px-4 py-3 flex items-center justify-between no-print sticky top-0 z-30">
         <div className="flex items-center gap-2.5">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/logo/otsm-logo.svg"
-            alt="Logo OTSM"
-            width={32}
-            height={32}
-            className="w-8 h-8 rounded-md"
-          />
+          <div className="w-9 h-9 rounded-lg bg-white p-1 flex items-center justify-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo/otsm-logo.png"
+              alt="Logo OTSM"
+              width={30}
+              height={30}
+              className="w-full h-full object-contain"
+            />
+          </div>
           <div>
-            <p className="text-xs font-semibold text-gold uppercase">
+            <p className="text-xs font-bold text-sun uppercase">
               OTSM Admin
             </p>
             <p className="text-xs text-white/80">Foire 2026</p>
@@ -182,7 +186,7 @@ export function AdminShell({ admin, children }: AdminShellProps) {
             className="fixed inset-0 bg-ink/50"
             onClick={() => setMobileOpen(false)}
           />
-          <div className="relative w-64 max-w-[82vw] bg-forest-dark text-white h-full z-10 flex flex-col">
+          <div className="relative w-64 max-w-[82vw] bg-obsidian text-white h-full z-10 flex flex-col">
             <button
               type="button"
               onClick={() => setMobileOpen(false)}

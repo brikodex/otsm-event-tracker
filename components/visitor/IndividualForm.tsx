@@ -223,7 +223,7 @@ export function IndividualForm() {
                 type="checkbox"
                 checked={marketingConsent}
                 onChange={(e) => setMarketingConsent(e.target.checked)}
-                className="mt-1 w-4 h-4 accent-forest rounded border-border"
+                className="mt-1 w-4 h-4 accent-brand rounded border-border"
               />
               <span className="text-xs text-slate leading-relaxed">
                 J&apos;accepte de recevoir occasionnellement des informations

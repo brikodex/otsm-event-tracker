@@ -422,8 +422,18 @@ export default function AdminQrCodesPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* QR Code 1 — Wi-Fi */}
         <Panel className="p-6 flex flex-col items-center text-center space-y-4">
-          <div className="space-y-1">
+          <div className="flex items-center gap-2.5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo/otsm-logo.png"
+              alt="OTSM"
+              width={36}
+              height={36}
+              className="w-9 h-9 object-contain"
+            />
             <Badge variant="gold">Étape 1</Badge>
+          </div>
+          <div className="space-y-1">
             <h2 className="text-lg font-bold text-ink">
               QR Code 1 — Connexion Wi-Fi
             </h2>
@@ -483,10 +493,20 @@ export default function AdminQrCodesPage() {
 
         {/* QR Code 2 — Inscription */}
         <Panel className="p-6 flex flex-col items-center text-center space-y-4">
-          <div className="space-y-1">
+          <div className="flex items-center gap-2.5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo/otsm-logo.png"
+              alt="OTSM"
+              width={36}
+              height={36}
+              className="w-9 h-9 object-contain"
+            />
             <Badge variant="forest">
               {data.isCloud ? "Direct Internet" : "Étape 2"}
             </Badge>
+          </div>
+          <div className="space-y-1">
             <h2 className="text-lg font-bold text-ink">
               QR Code 2 — Inscription visiteur
             </h2>
