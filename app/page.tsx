@@ -1,12 +1,106 @@
-import { ArrowRight, Calendar, MapPin, User, Users } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowRight,
+  Calendar,
+  MapPin,
+  User,
+  Users,
+} from "lucide-react";
 import Link from "next/link";
 import { VisitorShell } from "@/components/visitor/VisitorShell";
 import { getEventConfig } from "@/lib/storage/json-store";
+import {
+  hasNonRestRedisUrlOnly,
+  isUpstashKvEnabled,
+  isVercelRuntime,
+} from "@/lib/storage/upstash-kv";
+import type { EventConfig } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
+const FALLBACK_EVENT: EventConfig = {
+  id: "FAIRE-ANALANJIROFO-2026",
+  name: "Foire Économique Régionale Analanjirofo",
+  organization: "Office du Tourisme de Sainte-Marie",
+  location: "Fénérive-Est, Madagascar",
+  startDate: "2026-11-27",
+  endDate: "2026-11-29",
+  timezone: "Indian/Antananarivo",
+  status: "active",
+};
+
 export default async function HomePage() {
-  const event = await getEventConfig();
+  let event: EventConfig = FALLBACK_EVENT;
+  let storageMissingOnVercel = false;
+
+  try {
+    event = await getEventConfig();
+  } catch (error) {
+    console.error("[HomePage] Failed to load event config:", error);
+    if (isVercelRuntime() && !isUpstashKvEnabled()) {
+      storageMissingOnVercel = true;
+    }
+  }
+
+  if (storageMissingOnVercel) {
+    const hasRedisUrlOnly = hasNonRestRedisUrlOnly();
+    return (
+      <VisitorShell>
+        <section className="bg-surface border border-border rounded-[10px] p-5 sm:p-6 space-y-4">
+          <div className="flex items-start gap-3">
+            <div className="w-10 h-10 rounded-lg bg-[#FBF4E7] border border-warning/40 text-[#9A6B1F] flex items-center justify-center shrink-0">
+              <AlertTriangle className="w-5 h-5" />
+            </div>
+            <div className="space-y-1">
+              <p className="text-xs font-semibold uppercase tracking-wider text-gold-ink">
+                Configuration Vercel requise
+              </p>
+              <h1 className="text-lg font-bold text-ink">
+                Stockage cloud Upstash Redis non connecté
+              </h1>
+            </div>
+          </div>
+
+          <p className="text-sm text-slate leading-relaxed">
+            Sur Vercel, l&apos;application nécessite une base Upstash Redis pour
+            enregistrer les visiteurs de manière persistante.
+          </p>
+
+          {hasRedisUrlOnly ? (
+            <div className="p-3 rounded-lg border border-warning/40 bg-[#FBF4E7] text-xs text-[#9A6B1F]">
+              Variable <code className="font-mono">REDIS_URL</code> détectée,
+              mais l&apos;application utilise l&apos;API REST{" "}
+              <strong>Upstash for Redis</strong> (variables{" "}
+              <code className="font-mono">UPSTASH_REDIS_REST_URL</code> et{" "}
+              <code className="font-mono">UPSTASH_REDIS_REST_TOKEN</code>).
+            </div>
+          ) : (
+            <ol className="text-xs text-slate space-y-1.5 list-decimal pl-4">
+              <li>
+                Dans votre projet Vercel, ouvrez{" "}
+                <strong>Storage / Integrations</strong> et ajoutez{" "}
+                <strong>Upstash for Redis</strong>.
+              </li>
+              <li>
+                Vérifiez les variables{" "}
+                <code className="font-mono text-ink">
+                  UPSTASH_REDIS_REST_URL
+                </code>{" "}
+                et{" "}
+                <code className="font-mono text-ink">
+                  UPSTASH_REDIS_REST_TOKEN
+                </code>{" "}
+                (ou <code className="font-mono text-ink">KV_REST_API_*</code>).
+              </li>
+              <li>
+                Relancez un déploiement (<strong>Redeploy</strong>) sur Vercel.
+              </li>
+            </ol>
+          )}
+        </section>
+      </VisitorShell>
+    );
+  }
 
   return (
     <VisitorShell showWifiNotice>

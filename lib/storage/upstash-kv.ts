@@ -6,33 +6,56 @@ export interface UpstashKvConfig {
   prefix: string;
 }
 
+function findPrefixedRestCredentials(): { url: string; token: string } | null {
+  const directPairs: Array<[string, string]> = [
+    ["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"],
+    ["KV_REST_API_URL", "KV_REST_API_TOKEN"],
+  ];
+
+  for (const [urlKey, tokenKey] of directPairs) {
+    const url = (process.env[urlKey] || "").trim();
+    const token = (process.env[tokenKey] || "").trim();
+    if (url && token) {
+      return { url, token };
+    }
+  }
+
+  // Support custom Vercel Marketplace integration prefixes (e.g. OTSM_KV_REST_API_URL / *_REDIS_REST_URL)
+  for (const key of Object.keys(process.env)) {
+    if (key.endsWith("_REDIS_REST_URL") || key.endsWith("_REST_API_URL")) {
+      const tokenKey = key.replace(/_URL$/, "_TOKEN");
+      const url = (process.env[key] || "").trim();
+      const token = (process.env[tokenKey] || "").trim();
+      if (url && token && /^https?:\/\//i.test(url)) {
+        return { url, token };
+      }
+    }
+  }
+
+  return null;
+}
+
 export function getUpstashKvConfig(): UpstashKvConfig | null {
   // Explicit local data directory (used in tests and custom local setups) forces local JSON storage
   if (process.env.OTSM_DATA_DIR?.trim()) {
     return null;
   }
 
-  const url = (
-    process.env.UPSTASH_REDIS_REST_URL ||
-    process.env.KV_REST_API_URL ||
-    ""
-  ).trim();
-  const token = (
-    process.env.UPSTASH_REDIS_REST_TOKEN ||
-    process.env.KV_REST_API_TOKEN ||
-    ""
-  ).trim();
-
-  if (!url || !token) {
+  const creds = findPrefixedRestCredentials();
+  if (!creds) {
     return null;
   }
 
   const prefix = (process.env.OTSM_KV_PREFIX || "otsm:v1").trim();
   return {
-    url: url.replace(/\/+$/, ""),
-    token,
+    url: creds.url.replace(/\/+$/, ""),
+    token: creds.token,
     prefix,
   };
+}
+
+export function hasNonRestRedisUrlOnly(): boolean {
+  return Boolean(process.env.REDIS_URL?.trim()) && !isUpstashKvEnabled();
 }
 
 export function isUpstashKvEnabled(): boolean {

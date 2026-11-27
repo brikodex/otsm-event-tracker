@@ -56,55 +56,71 @@ export async function POST(request: Request) {
     );
   }
 
-  const admin = await authenticateAdmin(
-    parsed.data.username,
-    parsed.data.password,
-  );
-  if (!admin) {
-    recordLoginFailure(rateKey);
+  try {
+    const admin = await authenticateAdmin(
+      parsed.data.username,
+      parsed.data.password,
+    );
+    if (!admin) {
+      recordLoginFailure(rateKey);
+      return NextResponse.json(
+        {
+          success: false,
+          error: {
+            code: "INVALID_CREDENTIALS",
+            message: "Identifiant ou mot de passe incorrect.",
+          },
+        },
+        { status: 401 },
+      );
+    }
+
+    clearLoginFailures(rateKey);
+    const { token, maxAgeSeconds } = await createSessionToken(admin);
+
+    await appendAuditLog({
+      actorId: admin.adminId,
+      actorUsername: admin.username,
+      action: "ADMIN_LOGIN",
+      details: "Connexion au tableau de bord administrateur.",
+    });
+
+    const response = NextResponse.json({
+      success: true,
+      admin: {
+        id: admin.adminId,
+        username: admin.username,
+        fullName: admin.fullName,
+        role: admin.role,
+      },
+    });
+
+    const isHttps =
+      request.headers.get("x-forwarded-proto") === "https" ||
+      request.url.startsWith("https://");
+
+    response.cookies.set(SESSION_COOKIE_NAME, token, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.OTSM_COOKIE_SECURE === "true" || isHttps,
+      maxAge: maxAgeSeconds,
+      path: "/",
+    });
+
+    return response;
+  } catch (error) {
+    console.error("[POST /api/auth/login]", error);
     return NextResponse.json(
       {
         success: false,
         error: {
-          code: "INVALID_CREDENTIALS",
-          message: "Identifiant ou mot de passe incorrect.",
+          code: "AUTH_BACKEND_ERROR",
+          message:
+            (error as Error).message ||
+            "Stockage indisponible pour vérifier l'authentification.",
         },
       },
-      { status: 401 },
+      { status: 503 },
     );
   }
-
-  clearLoginFailures(rateKey);
-  const { token, maxAgeSeconds } = await createSessionToken(admin);
-
-  await appendAuditLog({
-    actorId: admin.adminId,
-    actorUsername: admin.username,
-    action: "ADMIN_LOGIN",
-    details: "Connexion au tableau de bord administrateur.",
-  });
-
-  const response = NextResponse.json({
-    success: true,
-    admin: {
-      id: admin.adminId,
-      username: admin.username,
-      fullName: admin.fullName,
-      role: admin.role,
-    },
-  });
-
-  const isHttps =
-    request.headers.get("x-forwarded-proto") === "https" ||
-    request.url.startsWith("https://");
-
-  response.cookies.set(SESSION_COOKIE_NAME, token, {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.OTSM_COOKIE_SECURE === "true" || isHttps,
-    maxAge: maxAgeSeconds,
-    path: "/",
-  });
-
-  return response;
 }

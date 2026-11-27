@@ -21,8 +21,8 @@ export default function GlobalErrorPage({
             Une erreur momentanée est survenue
           </h1>
           <p className="text-sm text-slate">
-            Vérifiez que vous êtes bien connecté au réseau Wi-Fi du stand OTSM,
-            puis réessayez.
+            Vérifiez votre connexion Internet (ou le réseau Wi-Fi du stand OTSM
+            en mode local), puis réessayez.
           </p>
         </div>
         <div className="flex flex-col sm:flex-row gap-2.5 pt-2">
