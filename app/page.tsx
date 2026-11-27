@@ -44,6 +44,13 @@ export default async function HomePage() {
 
   if (storageMissingOnVercel) {
     const hasRedisUrlOnly = hasNonRestRedisUrlOnly();
+    const detectedEnvNames = Object.keys(process.env)
+      .filter((k) =>
+        /(UPSTASH|KV_|REDIS|OTSM_DATA_DIR)/i.test(k),
+      )
+      .sort();
+    const vercelEnv = process.env.VERCEL_ENV || "inconnu";
+
     return (
       <VisitorShell>
         <section className="bg-surface border border-border rounded-[10px] p-5 sm:p-6 space-y-4">
@@ -53,7 +60,7 @@ export default async function HomePage() {
             </div>
             <div className="space-y-1">
               <p className="text-xs font-semibold uppercase tracking-wider text-gold-ink">
-                Configuration Vercel requise
+                Configuration Vercel requise ({vercelEnv})
               </p>
               <h1 className="text-lg font-bold text-ink">
                 Stockage cloud Upstash Redis non connecté
@@ -77,26 +84,40 @@ export default async function HomePage() {
           ) : (
             <ol className="text-xs text-slate space-y-1.5 list-decimal pl-4">
               <li>
-                Dans votre projet Vercel, ouvrez{" "}
-                <strong>Storage / Integrations</strong> et ajoutez{" "}
-                <strong>Upstash for Redis</strong>.
+                Dans votre base Vercel <strong>Storage</strong>, cliquez sur{" "}
+                <strong>Connect Project</strong> et reliez-la à ce projet (pour{" "}
+                <strong>Production</strong> et <strong>Preview</strong>).
               </li>
               <li>
-                Vérifiez les variables{" "}
+                Vérifiez dans <strong>Settings → Environment Variables</strong>{" "}
+                la présence de{" "}
                 <code className="font-mono text-ink">
                   UPSTASH_REDIS_REST_URL
                 </code>{" "}
-                et{" "}
+                +{" "}
                 <code className="font-mono text-ink">
                   UPSTASH_REDIS_REST_TOKEN
                 </code>{" "}
-                (ou <code className="font-mono text-ink">KV_REST_API_*</code>).
+                (ou <code className="font-mono text-ink">KV_REST_API_URL</code>{" "}
+                +{" "}
+                <code className="font-mono text-ink">KV_REST_API_TOKEN</code>).
               </li>
               <li>
-                Relancez un déploiement (<strong>Redeploy</strong>) sur Vercel.
+                Allez dans <strong>Deployments → ⋯ → Redeploy</strong>.
               </li>
             </ol>
           )}
+
+          <div className="p-3 rounded-lg bg-ivory border border-border text-xs text-slate">
+            <span className="font-medium text-ink">
+              Variables détectées dans cet environnement ({vercelEnv}) :
+            </span>{" "}
+            <code className="font-mono">
+              {detectedEnvNames.length > 0
+                ? detectedEnvNames.join(", ")
+                : "aucune (KV_*, UPSTASH_*, REDIS_*)"}
+            </code>
+          </div>
         </section>
       </VisitorShell>
     );
